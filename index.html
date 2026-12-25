@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card-Show Deal Memo</title>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+button, input, select, textarea { font-size: 16px; min-height: 44px; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.4; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+input, select, textarea { width: 100%; padding: 8px; border: 1px solid #767676; border-radius: 6px; background: #fff; color: #111; }
+button { padding: 8px 14px; border-radius: 6px; border: 1px solid #555; background: #eee; color: #111; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
+header, section, nav { margin-bottom: 16px; }
+section { border: 1px solid #ccc; border-radius: 8px; padding: 12px; }
+h1 { font-size: 1.5rem; margin: 8px 0; }
+h2 { font-size: 1.2rem; margin: 0 0 8px; }
+label { display: block; font-weight: 600; margin-top: 10px; }
+.hint { font-size: 0.9rem; color: #444; margin: 4px 0 0; }
+.row { border: 1px solid #ccc; border-radius: 6px; padding: 8px; margin: 8px 0; }
+.row-title { font-weight: 600; margin: 0 0 6px; }
+.remove { background: #fbe9e9; border-color: #a33; }
+.ok { color: #1a6b2a; font-weight: 600; }
+.warn { color: #9a4b00; font-weight: 600; }
+pre { white-space: pre-wrap; word-wrap: break-word; background: #f4f4f4; padding: 8px; border-radius: 6px; }
+details { margin-top: 12px; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+nav { display: flex; gap: 8px; }
+nav button { flex: 1; }
+@media (max-width: 480px) { button { width: 100%; } nav { flex-direction: column; } }
+@media (prefers-color-scheme: dark) { body { background: #151515; color: #eee; } input, select, textarea { background: #222; color: #eee; border-color: #888; } button { background: #333; color: #eee; border-color: #888; } .hint { color: #bbb; } section, .row { border-color: #555; } pre { background: #222; } .remove { background: #4a1f1f; } .ok { color: #7fd38f; } .warn { color: #ffb86b; } }
+</style>
+</head>
+<body>
+<!-- Modern web guidance was not available, so it was not consulted. -->
+<header>
+<h1>Card-Show Deal Memo</h1>
+<p id="progress"></p>
+<p>Saved only on this phone. Nothing is sent anywhere.</p>
+</header>
+<main>
+<section id="step-1">
+<h2>The deal</h2>
+<label for="deal-id">Deal name</label>
+<input id="deal-id" type="text" aria-describedby="deal-id-hint">
+<p class="hint" id="deal-id-hint">Any short name, like show-1</p>
+<label for="who">Who you dealt with</label>
+<input id="who" type="text" aria-describedby="who-hint">
+<p class="hint" id="who-hint">A nickname is enough. No real names or phone numbers.</p>
+<label for="when">When</label>
+<input id="when" type="datetime-local">
+</section>
+<section id="step-2">
+<h2>Cards</h2>
+<div id="cards"></div>
+<button id="add-card" type="button">Add a card</button>
+<p id="cards-total"></p>
+</section>
+<section id="step-3">
+<h2>How it is paid</h2>
+<label for="cash">Cash</label>
+<input id="cash" type="text" inputmode="decimal" autocomplete="off">
+<label for="trade">Trade credit</label>
+<input id="trade" type="text" inputmode="decimal" autocomplete="off" aria-describedby="trade-hint">
+<p class="hint" id="trade-hint">Value of cards or credit given in trade. Enter 0 if none.</p>
+<p id="pay-check" aria-live="polite"></p>
+<details>
+<summary>Counteroffers (optional)</summary>
+<div id="offers"></div>
+<button id="add-offer" type="button">Add a counteroffer</button>
+</details>
+</section>
+<section id="step-4">
+<h2>Next step</h2>
+<label for="next-action">What happens next</label>
+<textarea id="next-action" rows="3" aria-describedby="next-action-hint"></textarea>
+<p class="hint" id="next-action-hint">For example: Pick up cards at table 12 at 3 pm</p>
+</section>
+<section id="step-5">
+<h2>Check the deal</h2>
+<div id="status" role="status" aria-live="polite"></div>
+<ul id="reasons"></ul>
+<pre id="memo-text"></pre>
+<button id="save-file" type="button">Save deal file</button>
+<button id="copy-memo" type="button">Copy memo text</button>
+<button id="new-deal" type="button">Start a new deal</button>
+<p id="notice" aria-live="polite"></p>
+</section>
+</main>
+<nav>
+<button id="back" type="button">Back</button>
+<button id="next" type="button">Next</button>
+</nav>
+<script src="memo-rules.js"></script>
+<script src="page-helpers.js"></script>
+<script src="capture.js"></script>
+</body>
+</html>
